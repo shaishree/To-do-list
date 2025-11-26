@@ -1,0 +1,157 @@
+/* General reset and font setup */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+/* Background: Soft Pink/Purple Gradient */
+body {
+    background: linear-gradient(135deg, #FFC0CB, #DA70D6); /* Pink and Orchid */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 540px;
+    padding: 15px;
+}
+
+.todo-app {
+    background: #fff;
+    padding: 40px 30px 70px;
+    border-radius: 30px; /* More rounded corners */
+    box-shadow: 0 15px 40px rgba(138, 43, 226, 0.3); /* Purple shadow for emphasis */
+}
+
+.todo-app h2 {
+    color: #8A2BE2; /* BlueViolet color for text */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-family: 'Pacifico', cursive; /* A stylish, script font for the title */
+    font-size: 2.5rem;
+}
+
+/* Styling for the main header icon */
+.todo-app h2 i {
+    font-size: 30px;
+    color: #FF69B4; /* Hot Pink icon color */
+    margin-left: 10px;
+    transform: rotate(-10deg); /* Slightly tilted for fun */
+}
+
+/* Input and Button Styling */
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8F0FC; /* Very light purple/pink background */
+    border-radius: 40px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 15px;
+    font-size: 16px;
+    color: #4B0082; /* Indigo text color */
+}
+
+button {
+    border: none;
+    outline: none;
+    padding: 15px 30px;
+    background: #FF69B4; /* Hot Pink button */
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 40px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #DA70D6; /* Orchid on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 105, 180, 0.5);
+}
+
+/* List Item Styling */
+#list-container {
+    list-style: none;
+}
+
+#list-container li {
+    font-size: 17px;
+    padding: 15px 8px 15px 50px;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.3s;
+    border-bottom: 1px solid #F0F0FF; /* Very light, subtle separator */
+}
+
+#list-container li:hover {
+    background: #FFF0F5; /* LavenderBlush on hover */
+}
+
+/* Custom Checkmark using Font Awesome */
+#list-container li::before {
+    content: '\f111'; /* Unicode for solid circle (empty state) */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    color: #DA70D6; /* Orchid circle color */
+    font-size: 20px;
+    line-height: 28px;
+    text-align: center;
+    top: 12px;
+    left: 10px;
+}
+
+/* Checked State Styling */
+#list-container .checked {
+    color: #A9A9A9; /* Dark Gray for completed task */
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+#list-container .checked::before {
+    content: '\f00c'; /* Unicode for solid checkmark (fa-check) */
+    color: #3CB371; /* Medium Sea Green for checkmark */
+}
+
+/* Delete (X) button styling (using a Trash Can icon) */
+#list-container li span {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    color: #8A2BE2; /* BlueViolet icon color */
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+#list-container li span:hover {
+    background: #FFC0CB; /* Pink background on hover */
+    color: #FF0000; /* Red delete indicator */
+    transform: scale(1.1);
+}
